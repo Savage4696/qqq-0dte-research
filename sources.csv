@@ -1,0 +1,10 @@
+name,url,sha256
+oct22.parquet,https://raw.githubusercontent.com/Darthh/Nasdaq-QQQ-Options-Data/95059fe8614ee53b470f6c9976e67b965b977da5/qqq-options/dubach-eod/chains/2022/qqq_options_2022-10.parquet,63f2a61fe3b5a7e91bbcb2f27c7aa08ef01e194dc3a873f1b37ad007a5d6f9d4
+spot22.parquet,https://raw.githubusercontent.com/Darthh/Nasdaq-QQQ-Options-Data/95059fe8614ee53b470f6c9976e67b965b977da5/qqq-options/dubach-eod/underlying/2022/qqq_underlying_2022-10.parquet,5e1042ad1a4400f883e35c0d1e4df3d794e3d1c1407e9233e6b1ad8234515d9a
+QQQ.parquet,https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/stocks/1m/Q/QQQ.parquet,e414fef5b94c8b66c58007fb5bbd4368d883d1a9abad8cb944e3426cfd5f8487
+ES.parquet,https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/futures/1m/ES.parquet,e6320a6772fc5819b12605ffc63f88ac1861c26b8fa528d052e1b21d914438a8
+NQ.parquet,https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/futures/1m/NQ.parquet,35071bdad8b4abefabdf2543543d56b39c54dd56ee0ae7251ffed73107fb1681
+2022.parquet,https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/options/1m/QQQ/2022.parquet,30deaf2fb58a4e7975d3ab538b88609536161e86328c8d3009fdd457c50cc506
+2023.parquet,https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/options/1m/QQQ/2023.parquet,8b95458df840bc578b5b6534308e3405e0028339e1482ac80eae4bd54e568374
+2024.parquet,https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/options/1m/QQQ/2024.parquet,e5cc7b0619524e1231755d43a129a013bc0eaacdbed36d24d37c4da3211f5c4b
+2025.parquet,https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/eff0dac55d843b3b83caec819efa213021a3e3e5/data/options/1m/QQQ/2025.parquet,e66af17e8c5998895df762360e856d3e1d15d8580c8bde989181326391ffa41e
