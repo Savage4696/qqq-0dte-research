@@ -2,7 +2,9 @@
 
 Can a shorter holding period and a directional forecast improve same-day QQQ option trades after costs? This Python project compares two strategies on the same rolling calendar. It uses Black–Scholes and Monte Carlo to choose a strike and planned exit, then measures the outcome with either QuantLib synthetic prices or historical OPRA quotes. It never places orders.
 
-**The upgraded strategy reduced losses and drawdown. Both strategies lost money in the historical quote replay.** The stronger synthetic results did not survive repricing and reselection.
+**[V3 early exit study](EXIT_STUDY.md)** · Filtering the upgraded strategy for at least $5 of modeled net profit and taking profits at 5% of the entry premium produced **65 wins in 90 trades (72.22%), +$482.00 net and $407.50 maximum drawdown**. This exploratory replay reused the same historical period. An extra $6 of round-trip costs per trade reduced net P&L to −$93.00.
+
+Both original strategies lost money when historical quotes replaced synthetic prices. V3 uses the upgraded strategy’s existing strikes and exit deadlines.
 
 ## Historical results
 
@@ -10,6 +12,7 @@ January 6, 2023 through September 30, 2025 · 675 eligible sessions after warm-u
 
 | Price source and exit treatment | Strategy | Wins / trades | Win rate | Net P&L | Max drawdown |
 |---|---|---:|---:|---:|---:|
+| OPRA, filtered entries and early exits | [V3](EXIT_STUDY.md) | 65 / 90 | 72.22% | +$482.00 | $407.50 |
 | OPRA, positive exit bid | Current | 23 / 86 | 26.74% | −$677.80 | $1,103.30 |
 | OPRA, positive exit bid | Upgraded | 40 / 110 | 36.36% | −$57.00 | $608.70 |
 | OPRA, zero recovery on no bid | Current | 23 / 88 | 26.14% | −$796.40 | $1,135.90 |
@@ -57,6 +60,11 @@ flowchart TD
     T --> V
     V --> W["Ledger, coverage, no-bid scenario and drawdown"]
   end
+  subgraph V3["5 · Optional historical exit study"]
+    W -->|Upgraded OPRA entries| Y["Require at least $5 modeled net profit"]
+    Y --> Z["First bid reaching 5% net or original exit"]
+    Z --> A1["Cost and timing sensitivity"]
+  end
   classDef source fill:#def2ff,stroke:#256088,color:#102c40
   classDef result fill:#d9f5e8,stroke:#20795b,color:#123a30
   class B,G,I,U source
@@ -77,7 +85,7 @@ python -B -m unittest
 python -B replay_0dte.py sample.csv --out results.csv --audit ranking.csv
 ```
 
-The 27 tests and the illustrative CSV require no account. The example selects the 619 call at 15:25 ET for a planned 15:55 exit. The midpoint implies 23.93% volatility. Estimated net value is $28.69. The example buys at a $1.16 ask and exits at a $1.50 bid. After $2 slippage and $1.30 fees, the result is **+$30.70**. This fixture is separate from the historical study.
+The 30 tests and the illustrative CSV require no account. The example selects the 619 call at 15:25 ET for a planned 15:55 exit. The midpoint implies 23.93% volatility. Estimated net value is $28.69. The example buys at a $1.16 ask and exits at a $1.50 bid. After $2 slippage and $1.30 fees, the result is **+$30.70**. This fixture is separate from the historical study.
 
 ## Reproduce the study
 

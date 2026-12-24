@@ -19,3 +19,6 @@ cbbo/
 !/summary.csv
 !/zero_recovery.csv
 .DS_Store
+dcsv/
+!/studies/v3/targets.csv
+!/studies/v3/sensitivity.csv
