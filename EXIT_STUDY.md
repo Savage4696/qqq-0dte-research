@@ -41,3 +41,18 @@ For each model, compare all entries, spreads of at most two cents, and expected 
 Exit at the first observed positive-size bid meeting the net target or at the original exit, whichever comes first. One of 90 selected paths had incomplete intermediate bid coverage. Skip unusable observations without interpolation. Target checks include the spread, $2 round-trip slippage and $1.30 fees. A snapshot may overshoot the threshold. An actual resting limit could capture less. The delay column in targets.csv shifts a triggered sale to the next usable observation, capped at the original exit. Zero means same observation. No-bid terminal exits assume zero recovery.
 
 The selected variant in sensitivity.csv keeps entries fixed, adds the specified round-trip costs and retests the trigger. The excluding_best column removes the single largest winner within each period. selected.csv is a local ledger. See README.md for pricing and sampling limitations.
+
+## Out-of-sample status
+
+The 2023-24 model and exit variant were used to inspect the historical target
+selection; 2025 was retained as a final held-out diagnostics period. Results
+for 2025 are therefore more credible than the aggregate only if they are
+reported separately and not followed by another rule change.
+
+Use `uncertainty.py` with the local selected trade ledger to report date-clustered
+bootstrap intervals:
+
+```sh
+python -B uncertainty.py local/exit_study/selected.csv \
+  --out local/exit_study/uncertainty.csv
+```

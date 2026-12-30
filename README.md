@@ -73,6 +73,22 @@ flowchart TD
 
 The two pricing branches run separately. The historical branch reuses the direction, volatility and forecast from the walk-forward run. It discards synthetic trade choices. For efficient quote requests, `prepare_nbbo.py` precomputes the possible stopping times. The selector sees entry quotes and planned horizons only. After selection, `nbbo_replay.py` looks up the stopping time corresponding to the chosen horizon.
 
+## Reproducible uncertainty and held-out reporting
+
+The local historical ledgers can be resampled by trading date rather than by
+individual contract. This preserves same-day correlation and produces P&L and
+win-rate confidence intervals without assuming trade independence:
+
+```sh
+python -B uncertainty.py local/trades.csv --out local/uncertainty.csv
+python -B uncertainty.py local/exit_study/selected.csv \
+  --out local/exit_study/uncertainty.csv
+```
+
+The bootstrap is a robustness diagnostic, not a guarantee of live fills. Results
+must be reported separately for 2023-24 and 2025. The first period is model
+development; 2025 is the exploratory held-out period.
+
 ## Quick start
 
 Use Python with New York timezone data. The reference run used Python 3.9.6. From the repository root on macOS or Linux, run the offline example before obtaining any market data.
@@ -85,7 +101,7 @@ python -B -m unittest
 python -B replay_0dte.py sample.csv --out results.csv --audit ranking.csv
 ```
 
-The 30 tests and the illustrative CSV require no account. The example selects the 619 call at 15:25 ET for a planned 15:55 exit. The midpoint implies 23.93% volatility. Estimated net value is $28.69. The example buys at a $1.16 ask and exits at a $1.50 bid. After $2 slippage and $1.30 fees, the result is **+$30.70**. This fixture is separate from the historical study.
+The 33 tests and the illustrative CSV require no account. The example selects the 619 call at 15:25 ET for a planned 15:55 exit. The midpoint implies 23.93% volatility. Estimated net value is $28.69. The example buys at a $1.16 ask and exits at a $1.50 bid. After $2 slippage and $1.30 fees, the result is **+$30.70**. This fixture is separate from the historical study.
 
 ## Reproduce the study
 
